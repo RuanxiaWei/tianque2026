@@ -1,0 +1,17 @@
+{
+  "name": "tiangong-tour",
+  "version": "1.0.0",
+  "description": "云阙行 · 第一章 南溟入阙",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --format=iife --outfile=dist/game.js --minify --target=es2020"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "puppeteer-core": "^26.0.0",
+    "three": "^0.170.0"
+  },
+  "type": "module"
+}

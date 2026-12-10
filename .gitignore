@@ -1,0 +1,30 @@
+# ---- 依赖与构建产物（可用 npm install / npm run build 一键重建）----
+node_modules/
+dist/
+
+# ---- 历史快照与调试截图（体积大、可再生，不进库）----
+_archive/
+shots_s0/
+shots_v2/
+shots_v3/
+shots_dbg/
+shots_vista/
+shots_v5/
+shots_v6/
+
+# 注：shots_v4/ 为当前视觉验收基准，刻意保留进库供多机对照迭代
+
+# ---- 临时与日志 ----
+temp/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 本地环境与密钥（绝不入库）----
+.env
+.env.*
+*.pem
+*.key
+secrets/

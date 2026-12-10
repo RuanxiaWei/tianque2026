@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>云阙行 · 第一章 南溟入阙</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #0b141c; overflow: hidden; }
+  body { font-family: "Songti SC", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", serif; color: #e8e4da; }
+  #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
+  #start {
+    position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 50% 60%, rgba(16,30,42,.55), rgba(6,12,18,.92));
+    transition: opacity 1.6s ease; cursor: pointer; user-select: none;
+  }
+  #start.gone { opacity: 0; pointer-events: none; }
+  #start h1 { font-size: 44px; letter-spacing: .5em; margin: 0 0 6px .5em; font-weight: 500; }
+  #start h2 { font-size: 17px; letter-spacing: .6em; margin: 0 0 46px .6em; font-weight: 400; opacity: .72; }
+  #start p { font-size: 13px; letter-spacing: .32em; margin: 4px 0; opacity: .5; }
+  #start .go { margin-top: 38px; font-size: 14px; letter-spacing: .5em; opacity: .85; animation: breathe 3.4s ease-in-out infinite; }
+  @keyframes breathe { 0%,100% { opacity: .35; } 50% { opacity: .9; } }
+  #hud { position: fixed; left: 0; right: 0; bottom: 0; padding: 26px 34px; pointer-events: none;
+         opacity: 0; transition: opacity .8s ease; text-shadow: 0 1px 8px rgba(0,0,0,.55); }
+  #hud.on { opacity: 1; }
+  #hud-seg { font-size: 19px; letter-spacing: .42em; opacity: .82; }
+  #hud-seg.fade { animation: segfade 5s ease forwards; }
+  @keyframes segfade { 0% { opacity: 0; transform: translateY(6px); } 12% { opacity: .9; } 70% { opacity: .9; } 100% { opacity: .55; } }
+  #hud-info { margin-top: 8px; font-size: 12px; letter-spacing: .22em; opacity: .42; }
+  #hud-keys { margin-top: 6px; font-size: 12px; letter-spacing: .22em; opacity: .32; }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="start">
+  <h1>云阙行</h1>
+  <h2>第一章 · 南溟入阙</h2>
+  <p>纯步行远观　全程 3.85 公里　约一小时</p>
+  <p>W A S D 行走　鼠标环顾　Shift 轻快　H 显隐题名</p>
+  <div class="go">点击开始漫步</div>
+</div>
+<div id="hud">
+  <div id="hud-seg"></div>
+  <div id="hud-info"></div>
+  <div id="hud-keys">W A S D 行走　鼠标环顾　Shift 轻快　H 隐去题名</div>
+</div>
+<script src="dist/game.js"></script>
+</body>
+</html>
