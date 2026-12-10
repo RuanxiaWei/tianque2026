@@ -9,6 +9,14 @@
 
 ## 一、在另一台电脑上 5 分钟跑起来
 
+### 0. 克隆仓库
+```powershell
+git clone https://github.com/RuanxiaWei/tianque2026.git
+cd tianque2026
+```
+> 私有仓库：首次克隆会弹 GitHub 登录授权（浏览器一键确认即可）。
+> GitHub 不支持中文仓库名，「天阙2026」的 URL slug 为 `tianque2026`。
+
 ### 1. 克隆后安装与构建
 ```powershell
 # 需要 Node.js（建议 v18+，已在 v22 验证）
@@ -68,6 +76,16 @@ node tools/shot.mjs shots_out 1280 720   # 无头 Edge 截 14 张对照图 + 三
   ```
   （不同机器用户名/路径不同；若自行安装 Node 到系统 PATH 则无需此步。）
 - PowerShell 下用 **`npm.cmd`** 而非 `npm`（避免脚本执行策略拦截）。
+- **本机 GitHub 网络备忘（仅 isshi 这台机器需要）**：本机系统 DNS 对 `github.com` 解析被污染，
+  若 `git push/pull` 卡死或超时，先起一个终端运行本地隧道代理再操作：
+  ```powershell
+  node tools/ghproxy.mjs                 # 保持运行，监听 127.0.0.1:8964
+  # 另一个终端里 git 命令加代理参数即可：
+  git -c http.proxy=http://127.0.0.1:8964 pull
+  git -c http.proxy=http://127.0.0.1:8964 push
+  ```
+  （其他网络正常的电脑无需此步。该代理只是 TCP 隧道，TLS 端到端加密不受影响；
+  内置 IP 为 2026-12 实测有效的 GitHub 边缘节点，若多年后失效可用 `curl --resolve` 重测替换。）
 
 ---
 
